@@ -1,0 +1,86 @@
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: forgejo-github-mirror
+  labels:
+    app.kubernetes.io/name: forgejo-github-mirror
+    app.kubernetes.io/part-of: forgejo
+spec:
+  # After Velero cluster-daily (~02:00) and before CNPG pg-cluster-daily (~04:00).
+  schedule: "30 3 * * *"
+  timeZone: Europe/Prague
+  concurrencyPolicy: Forbid
+  successfulJobsHistoryLimit: 2
+  failedJobsHistoryLimit: 3
+  startingDeadlineSeconds: 300
+  jobTemplate:
+    metadata:
+      labels:
+        app.kubernetes.io/name: forgejo-github-mirror
+        app.kubernetes.io/part-of: forgejo
+    spec:
+      backoffLimit: 2
+      activeDeadlineSeconds: 600
+      ttlSecondsAfterFinished: 86400
+      template:
+        metadata:
+          labels:
+            app.kubernetes.io/name: forgejo-github-mirror
+            app.kubernetes.io/part-of: forgejo
+        spec:
+          restartPolicy: OnFailure
+          automountServiceAccountToken: false
+          securityContext:
+            runAsNonRoot: true
+            runAsUser: 65534
+            runAsGroup: 65534
+            fsGroup: 65534
+            seccompProfile:
+              type: RuntimeDefault
+          containers:
+            - name: sync
+              image: python:3.12-alpine
+              imagePullPolicy: IfNotPresent
+              command: ["python3", "/app/sync.py"]
+              env:
+                - name: GITHUB_TOKEN
+                  valueFrom:
+                    secretKeyRef:
+                      name: forgejo-github-mirror
+                      key: github-token
+                - name: FORGEJO_TOKEN
+                  valueFrom:
+                    secretKeyRef:
+                      name: forgejo-github-mirror
+                      key: forgejo-token
+                - name: FORGEJO_URL
+                  value: http://forgejo-http:3000
+                - name: GITHUB_OWNER
+                  value: barinap
+                - name: MIRROR_INTERVAL
+                  value: 8h0m0s
+              resources:
+                requests:
+                  cpu: 50m
+                  memory: 64Mi
+                limits:
+                  cpu: 200m
+                  memory: 128Mi
+              securityContext:
+                allowPrivilegeEscalation: false
+                readOnlyRootFilesystem: true
+                capabilities:
+                  drop: ["ALL"]
+              volumeMounts:
+                - name: script
+                  mountPath: /app
+                  readOnly: true
+                - name: tmp
+                  mountPath: /tmp
+          volumes:
+            - name: script
+              configMap:
+                name: forgejo-github-mirror
+            - name: tmp
+              emptyDir:
+                sizeLimit: 16Mi

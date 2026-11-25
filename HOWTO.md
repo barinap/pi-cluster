@@ -369,6 +369,13 @@ Self-hosted Git. Oficiální Helm chart (`apps/base/forgejo/release.yaml`, HelmR
   `forgejo doctor check` musí existovat `/data/log`. Volitelný úklid po v16/v17 (hooks/description, `pulls`) neproveden.
 - **zálohy:** ns `forgejo` spadá pod Velero `cluster-daily`, DB pod CNPG `pg-cluster-daily`. Úvodní ruční zálohy:
   Velero `forgejo-initial`, CNPG `pg-cluster-forgejo-initial`.
+- **GitHub pull mirrory:** repozitáře uživatele `barinap` na GitHubu (včetně private) se drží ve Forgeju
+  jako pull mirrory s intervalem 8h. Nová neforknutá repa přidává denní CronJob `forgejo-github-mirror`
+  v **03:30 Europe/Prague** (mezi Velerem ~02:00 a CNPG zálohou ~04:00). Tokeny jsou v SOPS secretu
+  `forgejo-github-mirror` (`apps/staging/forgejo/forgejo-github-mirror.sops.yaml`): GitHub fine-grained PAT
+  a Forgejo access token uživatele `barinap` (scope `write:repository`, `read:user`). Job existující mirrory
+  nepřepisuje ani nemaže, forky přeskakuje, archivovaná repa zrcadlí. Ruční běh:
+  `kubectl -n forgejo create job --from=cronjob/forgejo-github-mirror github-mirror-manual-$(date +%Y%m%d)`.
 
 ### pgAdmin — `pgadmin.barina.tech` (namespace `cnpg-cluster`)
 Webová správa PostgreSQL. Deployment + service + ingress, **bez PVC** (emptyDir, od 2026-11-02).

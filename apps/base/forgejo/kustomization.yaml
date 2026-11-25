@@ -4,3 +4,10 @@ resources:
   - namespace.yaml
   - repository.yaml
   - release.yaml
+  - github-mirror-cronjob.yaml
+configMapGenerator:
+  - name: forgejo-github-mirror
+    files:
+      - sync.py=github-mirror-sync.py
+    options:
+      disableNameSuffixHash: true

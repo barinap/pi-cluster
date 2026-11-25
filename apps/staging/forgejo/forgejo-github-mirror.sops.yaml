@@ -1,0 +1,23 @@
+apiVersion: v1
+kind: Secret
+metadata:
+    name: forgejo-github-mirror
+type: Opaque
+stringData:
+    github-token: ENC[AES256_GCM,data:kbkCM6rDYVlB3unvM9wKFlEMVdv1Jt3ypt7rrSs1k2KD+QmFVI910lz+NNz5SaNoMTJwsp7JGhD9tJyrLWh7sD/+fyu8N3b7ReQVqzzLyg3X87mkR5qm0B2oYI8D,iv:v2Ym7xOBx2DWn+GcNFRtR6O1qpFyN96tvhRjsh+roVw=,tag:qCIClNAYtfMZLphV1mVFZg==,type:str]
+    forgejo-token: ENC[AES256_GCM,data:eaVBbDmMgbcqxTAZ2memVxZusRXMbd8txJKuK6VdO/+au/af8gS/Hw==,iv:yD+KUYREH383OldtKqsXHcZL2ILs6Qdd87j+VpW8DyA=,tag:crNJ7+n67gv9eS4QtZ1BJA==,type:str]
+sops:
+    age:
+        - enc: |
+            -----BEGIN AGE ENCRYPTED FILE-----
+            YWdlLWVuY3J5cHRpb24ub3JnL3YxCi0+IFgyNTUxOSBET2J6dlpMV0k0N3o4cDM1
+            NmN5ZC9uWHJsNTM0RzhxYUpqMVAzRzc1ZEFjCnI1a1dFdHNxeVZyb1NLM0Vhc2kz
+            TnhPNUdadWVzQW1DcTdsSkp4N1BGQ00KLS0tIE8zUTByZWRqbmN4UHdCa0dNUjhM
+            Vy9wQzkwUENyTzhGZndUY3Zud2EyMG8K8YY7s7TxhQ/fnuYJK2saXb9ioJtRRM1g
+            hyuOGwXEybno2IzO5Zp1bzYdsQDp2hPcbbVOxE2oVZms+Qc8jsWJ5Q==
+            -----END AGE ENCRYPTED FILE-----
+          recipient: age13rglp49t3fzw0q4wq2n9y4g4dgsdv3nc5tzwetnrzjc4nx3z3gwqnd2nzl
+    encrypted_regex: ^(data|stringData)$
+    lastmodified: "2026-11-25T08:57:34Z"
+    mac: ENC[AES256_GCM,data:FGXDZkWBZ2U2PoW+RmTvZL6r43KNas3ze2cjREa1kdpvE1y+v9t7WIv8aGGMV4We6PLXFrMGI8jVZVIdvLOVz1L5FV1qNAmyKiJQQ+wucqZYpeo+94U5OCeCu0o+KwOTRG5JLHpdsifC1XWxfyh7nxwmcwbJRJc/F31JKoJaY9Y=,iv:r+fIZl/x4mDYQgB5zeHW3TZTGaUgCx61/8zhXwZntI0=,tag:TwPsjSj7KTuqVL4nd2K/8w==,type:str]
+    version: 3.13.3

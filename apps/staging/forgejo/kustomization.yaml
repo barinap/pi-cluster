@@ -6,3 +6,4 @@ resources:
   - forgejo-db.sops.yaml
   - forgejo-admin.sops.yaml
   - forgejo-tls-secret.sops.yaml
+  - forgejo-github-mirror.sops.yaml

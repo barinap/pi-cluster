@@ -28,7 +28,7 @@ spec:
         - pod-template-hash
       containers:
       - name: cloudflared
-        image: cloudflare/cloudflared:2026.10.7
+        image: cloudflare/cloudflared:2026.12.2
         resources:
           requests:
             cpu: 10m

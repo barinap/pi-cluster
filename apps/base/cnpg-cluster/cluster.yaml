@@ -14,6 +14,10 @@ spec:
     enablePodAntiAffinity: true
     podAntiAffinityType: required
     topologyKey: kubernetes.io/hostname
+    # Keep both instances on the ARM Pi workers. Physical replication between
+    # x86 (future Dell control plane) and ARM is not supported.
+    nodeSelector:
+      kubernetes.io/arch: arm64
 
   # Requests from measurement (p95 CPU ~50m, max working set ~290Mi, 2026-11). No limits (OOM would kill the DB).
   resources:

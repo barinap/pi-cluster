@@ -41,26 +41,14 @@ spec:
 
     prometheus:
       prometheusSpec:
-        # LUN balance: prefer a different node than Nextcloud (2 LUNs), see apps/base/nextcloud
-        # (the chart's built-in podAntiAffinity must be off, otherwise duplicate key)
-        podAntiAffinity: ""
+        nodeSelector:
+          kubernetes.io/hostname: dell
         resources:
           requests:
             cpu: 100m
             memory: 1Gi
           limits:
             memory: 2Gi
-        affinity:
-          podAntiAffinity:
-            preferredDuringSchedulingIgnoredDuringExecution:
-              - weight: 100
-                podAffinityTerm:
-                  topologyKey: kubernetes.io/hostname
-                  namespaces:
-                    - nextcloud
-                  labelSelector:
-                    matchLabels:
-                      app.kubernetes.io/name: nextcloud
         storageSpec:
           volumeClaimTemplate:
             spec:
@@ -71,6 +59,8 @@ spec:
                   storage: 10Gi
 
     prometheusOperator:
+      nodeSelector:
+        kubernetes.io/hostname: dell
       resources:
         requests:
           cpu: 10m
@@ -79,6 +69,8 @@ spec:
           memory: 256Mi
 
     kube-state-metrics:
+      nodeSelector:
+        kubernetes.io/hostname: dell
       resources:
         requests:
           cpu: 10m
@@ -96,6 +88,8 @@ spec:
 
     alertmanager:
       alertmanagerSpec:
+        nodeSelector:
+          kubernetes.io/hostname: dell
         resources:
           requests:
             cpu: 10m
@@ -108,6 +102,8 @@ spec:
         # Only silences + notification log live here; they are lost on pod restart.
 
     grafana:
+      nodeSelector:
+        kubernetes.io/hostname: dell
       resources:
         requests:
           cpu: 50m

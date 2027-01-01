@@ -1,0 +1,19 @@
+apiVersion: kustomize.toolkit.fluxcd.io/v1
+kind: Kustomization
+metadata:
+  name: plugin-barman-cloud
+  namespace: flux-system
+spec:
+  interval: 10m
+  retryInterval: 1m
+  timeout: 5m
+  path: ./controllers/plugin-barman-cloud
+  prune: true
+  wait: true
+  deletionPolicy: Orphan
+  dependsOn:
+    - name: cert-manager
+    - name: cnpg-operator
+  sourceRef:
+    kind: GitRepository
+    name: flux-system

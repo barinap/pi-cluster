@@ -9,7 +9,10 @@ spec:
     - name: cnpg-cluster.backups
       rules:
         - alert: CNPGBackupFailed
-          expr: cnpg_collector_last_failed_backup_timestamp > cnpg_collector_last_available_backup_timestamp
+          expr: |
+            (max by (namespace, job) (barman_cloud_cloudnative_pg_io_last_failed_backup_timestamp) > 0)
+            >
+            max by (namespace, job) (barman_cloud_cloudnative_pg_io_last_available_backup_timestamp)
           for: 5m
           labels:
             severity: critical
@@ -17,14 +20,14 @@ spec:
             summary: "CNPG cluster {{ $labels.job }} backup failed"
             description: |
               Last failed backup timestamp is more recent than last successful one
-              for cluster {{ $labels.job }} (pod {{ $labels.pod }}). Check backups:
+              for cluster {{ $labels.job }}. Check backups:
               kubectl -n {{ $labels.namespace }} get backup
 
         - alert: CNPGBackupStale
           expr: |
-            cnpg_collector_last_available_backup_timestamp > 0
+            max by (namespace, job) (barman_cloud_cloudnative_pg_io_last_available_backup_timestamp) > 0
             and
-            (time() - cnpg_collector_last_available_backup_timestamp) > 30 * 3600
+            (time() - max by (namespace, job) (barman_cloud_cloudnative_pg_io_last_available_backup_timestamp)) > 30 * 3600
           for: 10m
           labels:
             severity: warning
